@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: backend
+
+  datasource:
+    url: "jdbc:postgresql://db:${DB_PORT}/${DB_NAME}"
+    username: ${DB_USR}
+    password: ${DB_PWD}
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+
+  flyway:
+    locations: classpath:db/migrations
+    enabled: true
+    baseline-on-migrate: true

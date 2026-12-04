@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres
+    container_name: hw4-db-container
+    environment:
+      - POSTGRES_USER=${DB_USR}
+      - POSTGRES_PASSWORD=${DB_PWD}
+      - POSTGRES_DB=${DB_NAME}
+    ports:
+      - "${DB_EXT_PORT}:${DB_INT_PORT}"
+    volumes:
+      - db-data:/var/lib/postgres
+
+  backend:
+    build: .
+    container_name: hw4-backend-container
+    depends_on:
+      - db
+    environment:
+      - DB_NAME=${DB_NAME}
+      - DB_USR=${DB_USR}
+      - DB_PWD=${DB_PWD}
+      - DB_PORT=${DB_INT_PORT}
+    ports:
+      - "${APP_EXT_PORT}:${APP_INT_PORT}"
+
+volumes:
+  db-data:
