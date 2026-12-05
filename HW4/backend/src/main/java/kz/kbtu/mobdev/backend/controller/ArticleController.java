@@ -57,7 +57,8 @@ public class ArticleController {
         boolean deleted = articleService.deleteArticle(id);
 
         if(deleted){
-            return new ResponseEntity<>("Article has been successfully deleted", HttpStatus.NO_CONTENT);
+//            return new ResponseEntity<>("Article has been successfully deleted", HttpStatus.NO_CONTENT);
+            return new ResponseEntity<>("Article has been successfully deleted", HttpStatus.OK);
         }else{
             return new ResponseEntity<>("Article not found", HttpStatus.NOT_FOUND);
         }
