@@ -32,8 +32,6 @@ fun AddArticlePage(
     onRedirectToDetailPage: (articleId: Int) -> Unit,
     vm: AddArticleViewModel = viewModel(factory = ViewModelFactoryProvider.Factory)
 ) {
-    val coroutineScope = rememberCoroutineScope()
-
     Column (
         modifier = Modifier.fillMaxWidth()
     ) {
