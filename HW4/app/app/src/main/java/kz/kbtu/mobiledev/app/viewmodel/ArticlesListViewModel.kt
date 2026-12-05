@@ -48,7 +48,6 @@ class ArticlesListViewModel(private val articleRepository: ArticleRepository) : 
         _searchQuery.value = value
 
         viewModelScope.launch {
-            uiState = ArticleListUiState.Loading
             uiState = try {
                 ArticleListUiState.Success(articleRepository.getAllArticlesByTitle(value))
             } catch (e: IOException) {
