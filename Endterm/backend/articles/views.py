@@ -2,7 +2,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from articles.models import Article
-from articles.serializer import ArticleSerializer
+from articles.serializers import ArticleSerializer
 
 
 @api_view(['GET'])
