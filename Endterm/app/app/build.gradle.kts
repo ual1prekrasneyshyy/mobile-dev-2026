@@ -38,6 +38,8 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.room3.runtime)
+    ksp(libs.androidx.room3.compiler)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.navigation.compose)
     implementation( libs.androidx.navigation.fragment)
@@ -55,8 +57,6 @@ dependencies {
     implementation(libs.converter.scalars)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.converter.gson)
-    implementation(libs.androidx.room3.room3.runtime)
-    ksp(libs.room3.compiler)
     testImplementation(libs.junit)
     androidTestImplementation( libs.androidx.navigation.testing)
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

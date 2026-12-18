@@ -48,7 +48,7 @@ fun ArticleListPage (
                     colors = ButtonDefaults.buttonColors(containerColor = PurpleGrey40),
                     onClick = { onNavigateToAddArticlePage() }
                 ) {
-                    Text(text = "Add article page")
+                    Text(text = "+ Add article")
                 }
             }
         }

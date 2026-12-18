@@ -6,14 +6,20 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kz.kbtu.mobiledev.app.model.dto.ArticleDetailsDto
+import kz.kbtu.mobiledev.app.model.entity.Comment
 import kz.kbtu.mobiledev.app.model.repository.ArticleRepository
+import kz.kbtu.mobiledev.app.model.repository.CommentRepository
 import retrofit2.HttpException
 import java.io.IOException
 
 sealed interface ArticleDetailsUiState {
-    data class Success(val articleDetails: ArticleDetailsDto = ArticleDetailsDto()): ArticleDetailsUiState
+    data class Success(
+        val articleDetails: ArticleDetailsDto = ArticleDetailsDto(),
+    ): ArticleDetailsUiState
     object Error: ArticleDetailsUiState
     object Loading: ArticleDetailsUiState
     object Removed: ArticleDetailsUiState
@@ -22,6 +28,7 @@ sealed interface ArticleDetailsUiState {
 class ArticleDetailsViewModel(
     savedStateHandle: SavedStateHandle,
     private val articleRepository: ArticleRepository,
+    val isAuthenticated: StateFlow<Boolean>
 ) : ViewModel() {
     private val articleId: Int = checkNotNull(savedStateHandle["id"])
 
@@ -32,7 +39,9 @@ class ArticleDetailsViewModel(
         viewModelScope.launch {
             uiState = ArticleDetailsUiState.Loading
             uiState = try {
-                ArticleDetailsUiState.Success(articleRepository.getArticleById(articleId)!!)
+                ArticleDetailsUiState.Success(
+                    articleDetails = articleRepository.getArticleById(articleId)!!,
+                )
             } catch (e: IOException) {
                 ArticleDetailsUiState.Error
             } catch (e: HttpException) {

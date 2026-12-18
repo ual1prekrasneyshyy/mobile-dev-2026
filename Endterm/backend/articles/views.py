@@ -7,7 +7,12 @@ from articles.serializers import ArticleSerializer
 
 @api_view(['GET'])
 def article_list(request):
-    articles = Article.objects.all()
+    ttl = request.GET.get('ttl')
+
+    if ttl:
+        articles = Article.objects.filter(title__icontains=ttl)
+    else:
+        articles = Article.objects.all()
     serializer = ArticleSerializer(articles, many=True)
     return Response(serializer.data)
 
@@ -49,6 +54,6 @@ def delete_article(request, pk):
     try:
         article = Article.objects.get(id=pk)
         article.delete()
-        return Response(status=204)
+        return Response("Article has been successfully deleted!", status=200)
     except Article.DoesNotExist:
         return Response(status=404)

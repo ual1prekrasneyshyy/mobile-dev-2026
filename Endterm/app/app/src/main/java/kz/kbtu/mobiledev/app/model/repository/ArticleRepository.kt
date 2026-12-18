@@ -14,8 +14,8 @@ interface ArticleRepository {
     @GET("articles/list")
     suspend fun getAllArticles(): List<ArticleDetailsDto>
 
-    @GET("articles")
-    suspend fun getAllArticlesByTitle(@Query("title") title: String): List<ArticleDetailsDto>
+    @GET("articles/list")
+    suspend fun getAllArticlesByTitle(@Query("ttl") title: String): List<ArticleDetailsDto>
 
     @GET("articles/view/{id}")
     suspend fun getArticleById(@Path("id") id: Int): ArticleDetailsDto?
@@ -28,7 +28,6 @@ interface ArticleRepository {
 
     @DELETE("articles/delete/{id}")
     suspend fun deleteArticle(@Path("id") id: Int)
-
 
     @GET("articles/check-title-uniqueness/{title}")
     suspend fun checkTitleUniqueness(@Path("title") title: String): String

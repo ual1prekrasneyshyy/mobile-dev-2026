@@ -7,12 +7,17 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -23,7 +28,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kz.kbtu.mobiledev.app.model.dto.ArticleDetailsDto
+import kz.kbtu.mobiledev.app.model.entity.Comment
 import kz.kbtu.mobiledev.app.ui.theme.Pink40
 import kz.kbtu.mobiledev.app.ui.theme.Purple40
 import kz.kbtu.mobiledev.app.ui.theme.PurpleGrey40
@@ -43,6 +51,7 @@ fun ArticleDetailsPage(
         is ArticleDetailsUiState.Error -> ErrorScreen()
         is ArticleDetailsUiState.Removed -> RemovedScreen(onRedirectToHomePage = onRedirectToHomePage)
         is ArticleDetailsUiState.Success -> ArticleDetailsScreen(
+            isAuthenticated = vm.isAuthenticated,
             articleDetails = uiState.articleDetails,
             onNavigateToUpdateArticlePage = onNavigateToUpdateArticlePage,
             onReturnBack = onReturnBack,
@@ -53,12 +62,14 @@ fun ArticleDetailsPage(
 
 @Composable
 fun ArticleDetailsScreen(
+    isAuthenticated: StateFlow<Boolean>,
     articleDetails: ArticleDetailsDto,
     onNavigateToUpdateArticlePage: (id: Int) -> Unit,
     onReturnBack: () -> Unit,
     onDelete: () -> Unit
 ) {
     var showDeleteConfirmation by rememberSaveable { mutableStateOf(false) }
+    val isAuthenticated = isAuthenticated.collectAsState(initial = false).value
 
     Column {
         Text(
@@ -106,20 +117,22 @@ fun ArticleDetailsScreen(
                     Text(text = "Home")
                 }
             }
-            Column (horizontalAlignment = Alignment.CenterHorizontally)  {
-                Button(
-                    colors = ButtonDefaults.buttonColors(containerColor = PurpleGrey40),
-                    onClick = { onNavigateToUpdateArticlePage(articleDetails.id) }
-                ) {
-                    Text(text = "Edit")
+            if(isAuthenticated) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Button(
+                        colors = ButtonDefaults.buttonColors(containerColor = PurpleGrey40),
+                        onClick = { onNavigateToUpdateArticlePage(articleDetails.id) },
+                    ) {
+                        Text(text = "Edit")
+                    }
                 }
-            }
-            Column (horizontalAlignment = Alignment.End) {
-                Button(
-                    colors = ButtonDefaults.buttonColors(containerColor = Pink40),
-                    onClick = { showDeleteConfirmation = true }
-                ) {
-                    Text(text = "Delete")
+                Column(horizontalAlignment = Alignment.End) {
+                    Button(
+                        colors = ButtonDefaults.buttonColors(containerColor = Pink40),
+                        onClick = { showDeleteConfirmation = true }
+                    ) {
+                        Text(text = "Delete")
+                    }
                 }
             }
         }
@@ -133,6 +146,8 @@ fun ArticleDetailsScreen(
                 }
             )
         }
+
+        CommentsList()
     }
 }
 
