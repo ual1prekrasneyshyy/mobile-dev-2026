@@ -70,6 +70,7 @@ fun CommentsList(vm: CommentViewModel = viewModel(factory = ViewModelFactoryProv
 
         LazyColumn() {
             items(items = comments, key = { it.id!! }) {
+                Spacer(modifier = Modifier.height(5.dp))
                 Card(
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -94,7 +95,6 @@ fun CommentsList(vm: CommentViewModel = viewModel(factory = ViewModelFactoryProv
                         }
                     }
                 }
-                Spacer(modifier = Modifier.height(2.dp))
             }
         }
     }
